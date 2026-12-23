@@ -1,0 +1,9 @@
+---
+import ResponsiveImage from './ResponsiveImage.astro';
+interface Props { src: string; alt: string; caption: string; }
+const { src, alt, caption } = Astro.props;
+---
+<figure class="work-figure">
+  <ResponsiveImage src={src} alt={alt} class="flex-image work__image" />
+  <figcaption class="text-center width-90pct horizontal-center figcaption">{caption}</figcaption>
+</figure>
