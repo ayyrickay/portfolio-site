@@ -84,7 +84,7 @@ const featured = (await getCollection('work'))
         <ResponsiveImage src={entry.data.featuredImage} alt={entry.data.featuredAlt} class="flex-image greyscale" />
         <h3 class="text-center">{entry.data.title}</h3>
       </a>
-      <p class="text-center">{entry.data.featuredDescription} <a href={`/work/${entry.id}/`}>read more about {entry.data.title}</a></p>
+      <p class="text-center">{entry.data.featuredDescription} <a href={`/work/${entry.id}/`}>read more... <span class="assistive-text">about {entry.data.title}</span></a></p>
     </div>)}
   </section>
 

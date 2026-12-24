@@ -38,7 +38,7 @@ const related = entry.data.related ? await getEntry('work', entry.data.related) 
         <ResponsiveImage src={related.data.relatedCard?.image ?? related.data.featuredImage} alt={related.data.relatedCard?.alt ?? related.data.featuredAlt} class="flex-image" />
         <h3>{related.data.relatedCard?.title ?? related.data.title}</h3>
       </a>
-      <p>{related.data.relatedCard?.description ?? related.data.featuredDescription} <a href={`/work/${related.id}/`}>read more about {related.data.title}</a></p>
+      <p>{related.data.relatedCard?.description ?? related.data.featuredDescription} <a href={`/work/${related.id}/`}>read more... <span class="assistive-text">about {related.data.title}</span></a></p>
     </div>
     <div class="flex-field"></div>
   </section>}
