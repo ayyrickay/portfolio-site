@@ -1,6 +1,6 @@
 # Separate source from published output
 
-**Status:** Accepted; production cutover pending.
+**Status:** Accepted.
 
 ## Context
 
@@ -16,4 +16,4 @@ Continuing to develop on `gh-pages` would keep source and generated files togeth
 
 ## Consequences
 
-Contributors edit `main` and never edit `gh-pages` by hand. Before merging the migration, set Pages Source to **GitHub Actions** and retain the `rickyholtz.com` custom domain. The explicit Pages deployment is required even though the generated files are also committed to `gh-pages`.
+Contributors edit `main` and never edit `gh-pages` by hand. Pages Source is **GitHub Actions**, with `rickyholtz.com` as the custom domain. The explicit Pages deployment is required even though the generated files are also committed to `gh-pages`.

@@ -1,6 +1,6 @@
 # Use Astro for a static portfolio
 
-**Status:** Accepted; production cutover pending.
+**Status:** Accepted.
 
 ## Context
 
