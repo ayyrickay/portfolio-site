@@ -1,0 +1,57 @@
+---
+import '../../assets/scss/main.scss';
+interface Props { title?: string; description?: string; isWork?: boolean; }
+const { title = 'Ricky Holtz Portfolio', description = "Ricky Holtz is a software engineer with an interest in product development. He's particularly interested in developer tools, computer science education, and the interfaces between digital and physical experiences.", isWork = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, 'https://rickyholtz.com').toString();
+const socialImage = 'https://rickyholtz.com/assets/img/backgrounds/rickyholtz-opengraph.jpg';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Ricky Holtz" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:title" content={title} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@ayyrickay" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <link rel="stylesheet" href="/assets/css/magnifier.css" />
+    <script is:inline src="https://use.typekit.net/jag1iiy.js"></script>
+    <script is:inline>try { Typekit.load({ async: true }); } catch (_) {}</script>
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-K48P23STFW"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K48P23STFW');
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <nav aria-label="Main navigation" class:list={['flex-container', 'nav-items', 'flex-jc-sb', isWork ? 'work-nav' : 'mq-flex-jc-end']}>
+        {isWork && <a href="/"><span class="header-title mq-vanish">Ricky Holtz</span></a>}
+        <ul class="flex-container nav-items page-margin">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#skills">Skills</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main-content"><slot /></main>
+    <footer class="flex-container width-100pct botpadding-half-rem">
+      <p class="horizontal-center">ricky holtz. <span id="footer-year">{new Date().getFullYear()}</span>.</p>
+      <script is:inline>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+---
+interface Link { label: string; href: string; }
+interface Props { links: Link[]; }
+const { links } = Astro.props;
+---
+{links.map((link, i) => <>{link.href ? <a href={link.href}>{link.label}</a> : link.label}{i < links.length - 1 && ', '}</>)}

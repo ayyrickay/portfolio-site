@@ -29,6 +29,41 @@
   filter: none;
 }
 
+.greyscale:focus-visible,
+a:focus-visible .greyscale{
+  filter: none;
+}
+
+:focus-visible{
+  outline: 3px solid #164f75;
+  outline-offset: 3px;
+}
+
+.skip-link{
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 1000;
+  padding: .5rem 1rem;
+  background: #fff;
+  color: #164f75;
+}
+
+.skip-link:focus{
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .fade-in{ opacity: 1; }
+}
+
 .skills-field > *{
   text-align: center;
   margin: 0 auto;

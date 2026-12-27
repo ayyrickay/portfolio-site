@@ -1,0 +1,45 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseSection from '../../components/CaseSection.astro';
+import Figure from '../../components/Figure.astro';
+import ResourceLinks from '../../components/ResourceLinks.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('work');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const related = entry.data.related ? await getEntry('work', entry.data.related) : undefined;
+---
+<BaseLayout title={entry.data.title} isWork>
+  <div class={entry.data.heroClass} role="img" aria-label={entry.data.heroAlt}></div>
+  <section class="flex-row vmargin-2rem">
+    <div class="flex-field"><h1 class="flex-row__title h2">{entry.data.title}</h1></div>
+    <div class="flex-field">
+      <dl>
+        <dt class="h3">deliverable:</dt>
+        <dd>{entry.data.deliverable.href ? <a href={entry.data.deliverable.href}>{entry.data.deliverable.label}</a> : entry.data.deliverable.label}</dd>
+        <dt class="h3">role:</dt><dd>{entry.data.role}</dd>
+        <dt class="h3">methods:</dt><dd>{entry.data.methods}</dd>
+        <dt class="h3">artifacts:</dt><dd><ResourceLinks links={entry.data.artifacts} /></dd>
+      </dl>
+    </div>
+    <div class="flex-field"></div>
+  </section>
+  <Content components={{ CaseSection, Figure }} />
+  {related && <section class="flex-row vmargin-2rem">
+    <div class="flex-field"><h2 class="flex-row__title">Additional projects</h2></div>
+    <div class="flex-field">
+      <a href={`/work/${related.id}/`}>
+        <ResponsiveImage src={related.data.relatedCard?.image ?? related.data.featuredImage} alt={related.data.relatedCard?.alt ?? related.data.featuredAlt} class="flex-image" />
+        <h3>{related.data.relatedCard?.title ?? related.data.title}</h3>
+      </a>
+      <p>{related.data.relatedCard?.description ?? related.data.featuredDescription} <a href={`/work/${related.id}/`}>read more... <span class="assistive-text">about {related.data.title}</span></a></p>
+    </div>
+    <div class="flex-field"></div>
+  </section>}
+</BaseLayout>

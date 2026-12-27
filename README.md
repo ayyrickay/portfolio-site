@@ -1,37 +1,28 @@
-# portfolio-site
+# Portfolio site
 
-Ricky Holtz's portfolio website
+Ricky Holtz's portfolio website, built as a static Astro site. See [AGENTS.md](AGENTS.md) for engineering rules, [decisions/](decisions/README.md) for architectural rationale, and [CHANGELOG.md](CHANGELOG.md) for published milestones.
 
-## Getting Started
+## Local development
 
-Clone or fork the repository. Run `npm install` to install dependencies
+Use Node.js 24. Run `npm ci`, then `npm run dev` for a local server. `npm run build` writes the static site to `dist/`; `npm run preview` serves that output. The generated directory is ignored by Git.
 
-### gulp
-Run the gulp command to launch a local version of the website. It will automatically open on `localhost:3000`, and will live reload with code changes to the site
+## Content
 
-### deploying
-HTML files are generated with each change to the site, and deployed on the `gh-pages` branch. To update the live site, simply push changes and create a pull request to `gh-pages`. Once the pull request is accepted, the changes will go live.
+The eight case studies live in `src/content/work/*.mdx`. Each MDX file has structured frontmatter for its title, hero, resources, related project, and homepage placement. Its body contains the problem, project narrative, and reflection. Use the shared `CaseSection` and `Figure` components to place narrative sections and captioned images.
 
-## Git model
+`src/pages/work/[slug].astro` generates the existing `/work/<slug>/` URLs. The homepage draws its six featured cards from `featuredOrder`; leave that field absent to keep a case study available by URL without listing it on the homepage. Public documents and legacy background images live under `public/assets/`. Content images use Astro's responsive image component.
 
-We use the following branch conventions to ensure the stability of the codebase.
+## Review and deployment
 
-### `gh-pages`
+Create a short lived branch from `main` and submit a pull request back to `main`. Run `npm run check` and `npm run build`, then inspect changed pages at phone and desktop widths before merging. GitHub Actions validates pull requests. A merge to `main` builds the site, updates `gh-pages` with only generated files, and deploys that build to GitHub Pages. Do not edit `gh-pages` directly.
 
-This is a long-living branch off of master where active development work gets merged in via feature/, refactor/, or chore/ branches. Do not commit to this branch directly.
+## One-time GitHub setup
 
-### `feature/`
+1. Push `main` and make it the repository's default branch. Point new pull requests at `main`.
+2. In **Settings → Pages**, choose **GitHub Actions** as the source and keep `rickyholtz.com` as the custom domain. The domain file is `public/CNAME`.
+3. Merge the Astro migration into `main`. The workflow updates the `gh-pages` branch and deploys the same build directly through GitHub Pages. GitHub does not trigger a Pages build when its built-in workflow token pushes a branch, so the explicit Pages deployment step is required.
+4. Verify the public homepage, résumé PDF, and all eight case studies after the first deployment.
 
-Create a temporary `feature/your-feature-name` branch off of `gh-pages` whenever you want to submit work through the normal release cycle. Your branch lives for as long as it takes for the feature to be complete enough to merge into `gh-pages`, at which point you should rebase `gh-pages` one final time, merge into `gh-pages`, then delete your branch.
+## Version history
 
-
-### `chore/`
-
-General maintenance to architecture, dependencies, or files like the README.md should happen on a temporary `chore/your-task` branch off of `gh-pages`. Use the appropriate process for merging a `feature/`.
-
-### `refactor/`
-Refactoring or rewriting production code should happen on a temporary `refactor/your-refactoring-focus` branch off of develop. Use the appropriate process for merging a `feature`. Update the version as a patch.
-
-## Tools
-
-This site was built using Jekyll, SASS and Gulp.
+Pull requests and Git history track routine edits. For a noteworthy published milestone, update `CHANGELOG.md` and the `package.json` version, then tag the source commit after verifying the deployment. The Astro migration is still unreleased, so it has no release tag yet. Changesets is not installed; this site has no package publishing or automated versioning step.

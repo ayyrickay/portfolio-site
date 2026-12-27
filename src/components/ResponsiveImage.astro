@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+  eager?: boolean;
+}
+const { src, alt, class: className, eager = false } = Astro.props;
+const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/img/**/*.{png,jpg,jpeg}', { eager: true });
+const key = `../../${src.replace(/^\//, '')}`;
+const image = images[key]?.default;
+if (!image) throw new Error(`Missing image: ${src}`);
+---
+<Image src={image} alt={alt} class={className} layout="constrained" loading={eager ? 'eager' : 'lazy'} />
