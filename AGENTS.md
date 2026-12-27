@@ -2,7 +2,7 @@
 
 This portfolio is a small, static site. Keep changes easy to review and keep the published site fast, readable, and accessible on a phone.
 
-Read [DECISIONS.md](DECISIONS.md) for the reasons behind the architecture and [CHANGELOG.md](CHANGELOG.md) for published milestones.
+Read the records in [decisions/](decisions/README.md) for the reasons behind the architecture and [CHANGELOG.md](CHANGELOG.md) for published milestones.
 
 ## Engineering principles
 
@@ -24,4 +24,4 @@ Read [DECISIONS.md](DECISIONS.md) for the reasons behind the architecture and [C
 - Work on a short-lived branch from `main` and review changes before merging into `main`. Keep the production deployment working until the Astro build passes parity checks.
 - Run `npm run check` and `npm run build`, then inspect the generated routes and assets. For layout or content changes, check at phone and desktop widths. For interaction changes, use a keyboard and reduced-motion setting.
 - GitHub Actions validates pull requests to `main`, writes the build output to `gh-pages` after a merge to `main`, and deploys that same build to GitHub Pages. Keep source on `main` and generated output on `gh-pages`; never edit built files by hand. Verify the repository's Pages source and custom domain settings before cutover.
-- Record significant architectural changes in `DECISIONS.md`. Record noteworthy public milestones in `CHANGELOG.md` and tag the verified source commit; ordinary edits need no version bump.
+- Add a record under `decisions/` for significant architectural changes. Record noteworthy public milestones in `CHANGELOG.md` and tag the verified source commit; ordinary edits need no version bump.

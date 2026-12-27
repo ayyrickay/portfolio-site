@@ -1,6 +1,6 @@
 # Portfolio site
 
-Ricky Holtz's portfolio website, built as a static Astro site. See [AGENTS.md](AGENTS.md) for engineering rules, [DECISIONS.md](DECISIONS.md) for architectural rationale, and [CHANGELOG.md](CHANGELOG.md) for published milestones.
+Ricky Holtz's portfolio website, built as a static Astro site. See [AGENTS.md](AGENTS.md) for engineering rules, [decisions/](decisions/README.md) for architectural rationale, and [CHANGELOG.md](CHANGELOG.md) for published milestones.
 
 ## Local development
 
