@@ -8,3 +8,4 @@ Record noteworthy changes when they reach the public site. Routine edits remain 
 - Move case studies to MDX with shared sections and figures; add responsive images and accessibility improvements.
 - Add the `main` source branch and GitHub Actions publishing workflow for `gh-pages`.
 - Update the homepage tagline and résumé PDF.
+- Override SVGO's selector dependency chain to patched `css-what` and `domutils` versions.
