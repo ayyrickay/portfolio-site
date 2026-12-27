@@ -1,6 +1,6 @@
 # Portfolio site
 
-Ricky Holtz's portfolio website, built as a static Astro site. See [AGENTS.md](AGENTS.md) for the engineering principles and content rules.
+Ricky Holtz's portfolio website, built as a static Astro site. See [AGENTS.md](AGENTS.md) for engineering rules, [DECISIONS.md](DECISIONS.md) for architectural rationale, and [CHANGELOG.md](CHANGELOG.md) for published milestones.
 
 ## Local development
 
@@ -22,3 +22,7 @@ Create a short lived branch from `main` and submit a pull request back to `main`
 2. In **Settings → Pages**, choose **GitHub Actions** as the source and keep `rickyholtz.com` as the custom domain. The domain file is `public/CNAME`.
 3. Merge the Astro migration into `main`. The workflow updates the `gh-pages` branch and deploys the same build directly through GitHub Pages. GitHub does not trigger a Pages build when its built-in workflow token pushes a branch, so the explicit Pages deployment step is required.
 4. Verify the public homepage, résumé PDF, and all eight case studies after the first deployment.
+
+## Version history
+
+Pull requests and Git history track routine edits. For a noteworthy published milestone, update `CHANGELOG.md` and the `package.json` version, then tag the source commit after verifying the deployment. The Astro migration is still unreleased, so it has no release tag yet. Changesets is not installed; this site has no package publishing or automated versioning step.
