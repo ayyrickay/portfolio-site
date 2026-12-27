@@ -10,3 +10,4 @@ Write a new record for a choice that affects the site's structure, content model
 - [Keep accessibility and motion lightweight](keep-accessibility-and-motion-lightweight.md)
 - [Separate source from published output](separate-source-and-published-output.md)
 - [Track milestones without Changesets](track-milestones-without-changesets.md)
+- [Override SVGO selector dependencies until upstream updates](override-svg-selector-dependencies.md)
