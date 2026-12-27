@@ -2,18 +2,16 @@ name: Build and deploy portfolio
 
 on:
   push:
-    branches: [gh-pages]
+    branches: [main]
   pull_request:
-    branches: [gh-pages]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: github-pages
+  group: portfolio-pages
   cancel-in-progress: false
 
 jobs:
@@ -31,18 +29,43 @@ jobs:
       - run: npm run build
 
   build:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
-      - uses: withastro/action@v6
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: .publish
+      - name: Update gh-pages with generated files
+        run: |
+          git -C .publish rm -r --ignore-unmatch .
+          cp -R dist/. .publish/
+          git -C .publish add -A
+          if ! git -C .publish diff --cached --quiet; then
+            git -C .publish -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish ${GITHUB_SHA}"
+            git -C .publish push origin HEAD:gh-pages
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

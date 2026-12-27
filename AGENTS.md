@@ -19,6 +19,6 @@ This portfolio is a small, static site. Keep changes easy to review and keep the
 
 ## Workflow
 
-- Work on a short-lived branch and review changes before merging. Keep the production deployment working until the Astro build passes parity checks.
+- Work on a short-lived branch from `main` and review changes before merging into `main`. Keep the production deployment working until the Astro build passes parity checks.
 - Run `npm run check` and `npm run build`, then inspect the generated routes and assets. For layout or content changes, check at phone and desktop widths. For interaction changes, use a keyboard and reduced-motion setting.
-- GitHub Actions builds and deploys the finished Astro site to GitHub Pages. Verify the repository's Pages source and custom domain settings before cutover. Generated build output should not be committed.
+- GitHub Actions validates pull requests to `main`, writes the build output to `gh-pages` after a merge to `main`, and deploys that same build to GitHub Pages. Keep source on `main` and generated output on `gh-pages`; never edit built files by hand. Verify the repository's Pages source and custom domain settings before cutover.
